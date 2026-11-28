@@ -48,6 +48,6 @@
         </div>
     {% endif %}
 
-    <div class="fs-5">{{ apresentacao.conteudo|safe }}</div>
+    <div class="fs-5">{{ apresentacao.conteudo|html_seguro }}</div>
 
 {% endblock %}

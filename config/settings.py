@@ -25,7 +25,7 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 SECRET_KEY = config('SECRET_KEY')
 
 # SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = config('DEBUG', cast=bool)
+DEBUG = config('DEBUG', default=False, cast=bool)
 
 ALLOWED_HOSTS = config('ALLOWED_HOSTS', default='127.0.0.1,localhost', cast=Csv())
 
@@ -272,3 +272,38 @@ SESSION_COOKIE_AGE = 1800
 SESSION_EXPIRE_AT_BROWSER_CLOSE = True
 SESSION_SAVE_EVERY_REQUEST = True
 SESSION_COOKIE_NAME = 'sessionid'
+
+# ---------------------------------------------------------------------------
+# Segurança em produção (HTTPS)
+# ---------------------------------------------------------------------------
+# Tudo desligado por padrão para não atrapalhar o ambiente de desenvolvimento (http://localhost).
+# Em produção, definir FORCAR_HTTPS=True no .env (veja o .env.example).
+FORCAR_HTTPS = config('FORCAR_HTTPS', default=False, cast=bool)
+
+# Origens confiáveis para POST em HTTPS, com esquema (ex.: https://portal.exemplo.edu.br).
+CSRF_TRUSTED_ORIGINS = config('CSRF_TRUSTED_ORIGINS', default='', cast=Csv())
+
+# Definir como True apenas atrás de um proxy reverso que sempre envia X-Forwarded-Proto
+# (e que remove esse cabeçalho se vier do cliente). Do contrário o Django não sabe que a conexão é HTTPS.
+if config('PROXY_HTTPS', default=False, cast=bool):
+    SECURE_PROXY_SSL_HEADER = ('HTTP_X_FORWARDED_PROTO', 'https')
+
+if FORCAR_HTTPS:
+    SECURE_SSL_REDIRECT = True
+    SESSION_COOKIE_SECURE = True
+    CSRF_COOKIE_SECURE = True
+    SECURE_HSTS_SECONDS = config('SECURE_HSTS_SECONDS', default=31536000, cast=int)
+    SECURE_HSTS_INCLUDE_SUBDOMAINS = config('SECURE_HSTS_INCLUDE_SUBDOMAINS', default=True, cast=bool)
+
+SESSION_COOKIE_HTTPONLY = True
+SESSION_COOKIE_SAMESITE = 'Lax'
+CSRF_COOKIE_SAMESITE = 'Lax'
+SECURE_CONTENT_TYPE_NOSNIFF = True
+X_FRAME_OPTIONS = 'DENY'
+SECURE_REFERRER_POLICY = 'same-origin'
+
+# Limitação de tentativas (core/limitador.py): máximo de tentativas dentro da janela, em segundos.
+LOGIN_MAX_FALHAS = config('LOGIN_MAX_FALHAS', default=5, cast=int)
+LOGIN_JANELA_SEGUNDOS = config('LOGIN_JANELA_SEGUNDOS', default=900, cast=int)
+CADASTRO_MAX_POR_JANELA = config('CADASTRO_MAX_POR_JANELA', default=10, cast=int)
+CADASTRO_JANELA_SEGUNDOS = config('CADASTRO_JANELA_SEGUNDOS', default=3600, cast=int)

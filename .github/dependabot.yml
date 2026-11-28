@@ -1,0 +1,12 @@
+version: 2
+updates:
+  # Alertas de segurança e atualizações das dependências Python (requirements*.txt).
+  - package-ecosystem: "pip"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    open-pull-requests-limit: 5
+    labels:
+      - "task"
+      - "security"
+      - "backend"

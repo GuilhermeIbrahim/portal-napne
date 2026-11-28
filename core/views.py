@@ -8,6 +8,8 @@ from django.db import IntegrityError, transaction
 from django.http import Http404
 from django.urls import reverse
 from .painel import cards_do_painel
+from django.views.decorators.http import require_POST
+from django_ckeditor_5.views import upload_file as _upload_ckeditor
 
 from .decorators import napne_required
 from .downloads import resposta_de_download
@@ -274,7 +276,8 @@ def responder_feedback(request, feedback_id, tipo):
                         )
             except IntegrityError:
                 messages.error(request, 'Este feedback acabou de ser respondido por outra pessoa do NAPNE.')
-                return redirect(request.path)
+                # Rota montada a partir do tipo conhecido (chave de TIPOS_DE_FEEDBACK), não de request.path.
+                return redirect(reverse(f'responder_feedback_{tipo}', args=[feedback.id]))
             messages.success(request, 'Resposta salva com sucesso!')
             return redirect(url_lista)
     else:
@@ -370,3 +373,9 @@ def excluir_notificacao(request, id):
         messages.success(request, 'Notificação excluída com sucesso!')
         return redirect('listar_notificacoes')
     return render(request, 'core/excluir_notificacao.html', {'notificacao': notificacao})
+
+@require_POST
+@napne_required
+def upload_imagem_ckeditor(request):
+    """Upload de imagens do CKEditor restrito a quem edita conteúdo (grupo NAPNE)."""
+    return _upload_ckeditor(request)
