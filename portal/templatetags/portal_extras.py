@@ -1,4 +1,7 @@
 from django import template
+from django.utils.safestring import mark_safe
+
+from core.sanitizacao import sanitizar_html
 
 register = template.Library()
 
@@ -14,3 +17,8 @@ def resto(valor, divisor):
         return int(valor) % int(divisor)
     except (TypeError, ValueError, ZeroDivisionError):
         return 0
+
+@register.filter
+def html_seguro(valor):
+    """Exibe o HTML do CKEditor depois de removido tudo que não está na lista de permissões."""
+    return mark_safe(sanitizar_html(valor))
