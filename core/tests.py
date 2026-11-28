@@ -10,6 +10,7 @@ from django.core.exceptions import PermissionDenied, ValidationError
 from django.core.files.uploadedfile import SimpleUploadedFile
 from django.test import TestCase, override_settings
 from django.urls import NoReverseMatch, reverse
+from django.core.cache import cache
 
 from .forms import AnalisePeiForm, EditarPeiForm, NovaVersaoPeiForm
 from .models import HistoricoPei, Notificacao, Pei, TransicaoPeiInvalida
@@ -44,6 +45,7 @@ class BaseTestes(TestCase):
         shutil.rmtree(PRIVADO_TESTE, ignore_errors=True)
 
     def setUp(self):
+        cache.clear()  # contadores do limitador de tentativas não passam de um teste para outro
         self.professor = usuario('prof', 'Servidor')
         self.outro_professor = usuario('prof2', 'Servidor')
         self.estudante = usuario('aluno', 'Estudante')
