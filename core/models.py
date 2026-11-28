@@ -11,6 +11,7 @@ from django.db.models.signals import post_delete
 from django.dispatch import receiver
 from django.urls import reverse
 from django_ckeditor_5.fields import CKEditor5Field
+from django.utils.http import url_has_allowed_host_and_scheme
 
 from .storage import armazenamento_privado_pei
 
@@ -445,6 +446,14 @@ class Notificacao(models.Model):
 
     def __str__(self):
         return f"{self.titulo} ({self.get_destino_tipo_display()})"
+
+    @property
+    def link_seguro(self):
+        """O link só é usado em href se for um caminho interno (começa com "/" e não aponta para outro host)."""
+        link = (self.link or "").strip()
+        if link.startswith("/") and url_has_allowed_host_and_scheme(link, allowed_hosts=None):
+            return link
+        return ""
 
     def destinatarios_possiveis(self):
         """
