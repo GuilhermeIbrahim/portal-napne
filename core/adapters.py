@@ -12,6 +12,12 @@ SUAP_TIPO_USUARIO_PARA_GRUPO = {
 
 GRUPOS_GERENCIADOS = set(SUAP_TIPO_USUARIO_PARA_GRUPO.values())
 
+def _mascarar(identificacao):
+    """Matrícula é dado pessoal: o log guarda só os 3 últimos caracteres."""
+    texto = str(identificacao or "")
+    return f"***{texto[-3:]}" if texto else "-"
+
+
 class SuapSocialAccountAdapter(DefaultSocialAccountAdapter):
     def pre_social_login(self, request, sociallogin):
         extra_data = sociallogin.account.extra_data
@@ -19,7 +25,7 @@ class SuapSocialAccountAdapter(DefaultSocialAccountAdapter):
         
         logger.info(
             "Login via SUAP: identificacao=%s tipo_usuario=%r",
-            extra_data.get("identificacao"), tipo_usuario,
+            _mascarar(extra_data.get("identificacao")), tipo_usuario,
         )
         
         user = sociallogin.user
