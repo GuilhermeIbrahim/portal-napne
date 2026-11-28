@@ -10,6 +10,7 @@ from django.core.exceptions import ValidationError
 
 PARTICULAS_DE_NOME = {"da", "de", "do", "das", "dos", "e"}
 ANO_MINIMO = 2000
+TAMANHO_MAXIMO_PERIODO_LETIVO = 32
 
 MENSAGEM_TITULO_REVELA_ESTUDANTE = (
     "O título não deve conter o nome nem a matrícula do estudante, pois ele aparece em listas e avisos. "
@@ -69,11 +70,20 @@ def validar_curso(valor):
 # ------------------------------------------------------------------------ período letivo
 def normalizar_periodo_letivo(valor):
     """Aceita 2026.1, 2026/1, 2026-1 ou 2026 1 e guarda sempre como 2026.1."""
+    valor = valor or ""
+    # Entrada acima do tamanho máximo nunca é um período válido: devolve sem processar (evita custo
+    # de CPU com texto enorme vindo de request.GET).
+    if len(valor) > TAMANHO_MAXIMO_PERIODO_LETIVO:
+        return valor
+
     texto = _espacos(valor)
-    correspondencia = re.fullmatch(r"(\d{4})\s*[./\-]?\s*(\d)", texto)
+    # Depois de _espacos() só resta no máximo um espaço entre as partes; " ?" (e não "\s*") evita
+    # dois quantificadores vizinhos e, com isso, o backtracking polinomial (ReDoS).
+    correspondencia = re.fullmatch(r"(\d{4}) ?[./\-]? ?(\d)", texto)
     if correspondencia:
         return f"{correspondencia.group(1)}.{correspondencia.group(2)}"
     return texto
+
 
 
 def validar_periodo_letivo(valor):
