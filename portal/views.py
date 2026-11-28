@@ -1,3 +1,4 @@
+from django.conf import settings 
 from django.contrib import messages
 from django.contrib.auth import login as auth_login
 from django.contrib.auth.decorators import login_required
@@ -10,11 +11,13 @@ from django.template.loader import render_to_string
 from django.urls import reverse
 from django.utils import timezone
 from django.utils.html import strip_tags
+from django.utils.http import url_has_allowed_host_and_scheme
 from django.utils.text import Truncator
 from django.views.decorators.cache import never_cache
 from django.views.decorators.http import require_GET
 
 from core.decorators import professor_required
+from core.limitador import excedeu, ip_do_cliente, limpar, montar_chave, registrar 
 from core.downloads import resposta_de_download
 from core.forms import (
     CadastroNapneForm,
@@ -149,8 +152,10 @@ def baixar_minha_versao_pei(request, versao_id):
 def privacidade(request):
     return render(request, 'portal/privacidade.html')
 
+TAMANHO_MAXIMO_BUSCA = 100
+
 def pesquisar_noticias(request):
-    termo = request.GET.get('q', '').strip()
+    termo = request.GET.get('q', '').strip()[:TAMANHO_MAXIMO_BUSCA]
     resultados = []
     if termo:
         noticias = Noticia.objects.filter(Q(titulo__icontains=termo) | Q(conteudo__icontains=termo))
@@ -167,9 +172,15 @@ def cadastro_napne(request):
         return redirect('index')
 
     if request.method == 'POST':
+        chave = montar_chave('cadastro', ip_do_cliente(request))
+        if excedeu(chave, settings.CADASTRO_MAX_POR_JANELA):
+            messages.error(request, 'Muitos cadastros foram enviados desta rede. Tente novamente mais tarde.')
+            return render(request, 'portal/cadastro_napne.html', {'form': CadastroNapneForm()}, status=429)
         form = CadastroNapneForm(request.POST)
         if form.is_valid():
+            registrar(chave, settings.CADASTRO_JANELA_SEGUNDOS)
             user = form.save()
+
             SolicitacaoNapne.objects.create(user=user)
             auth_login(request, user, backend='django.contrib.auth.backends.ModelBackend')
             messages.success(
@@ -187,10 +198,22 @@ def login_napne(request):
         return redirect('index')
 
     if request.method == 'POST':
+        chave = montar_chave('login', ip_do_cliente(request), request.POST.get('username', '')[:150])
+        if excedeu(chave, settings.LOGIN_MAX_FALHAS):
+            messages.error(request, 'Muitas tentativas de login. Aguarde alguns minutos e tente novamente.')
+            return render(request, 'portal/login_napne.html', {'form': LoginNapneForm()}, status=429)
         form = LoginNapneForm(request, data=request.POST)
-        if form.is_valid():
+        if not form.is_valid():
+            registrar(chave, settings.LOGIN_JANELA_SEGUNDOS)
+        else:
+            limpar(chave)
             auth_login(request, form.get_user())
-            return redirect(request.GET.get('next') or 'index')
+            destino = request.GET.get('next', '')
+            if not url_has_allowed_host_and_scheme(
+                destino, allowed_hosts={request.get_host()}, require_https=request.is_secure(),
+            ):
+                destino = 'index'
+            return redirect(destino)
     else:
         form = LoginNapneForm()
     return render(request, 'portal/login_napne.html', {'form': form})
@@ -211,6 +234,7 @@ def fazer_feedback_publico(request, noticia_id):
         form = FeedbackPublicoForm()
     return render(request, 'portal/fazer_feedback_publico.html', {'form': form, 'noticia': noticia})
 
+@login_required
 def fazer_feedback_privado(request,):
     noticia = request.GET.get('noticia')
     noticia_vinculada = Noticia.objects.filter(id=noticia).first() if noticia else None
@@ -352,15 +376,20 @@ def _trecho(texto):
     limpo = ' '.join(strip_tags(texto or '').split())
     return Truncator(limpo).chars(TAMANHO_TRECHO_NOTIFICACAO).strip()
 
+ID_MAXIMO = 2**63 - 1  # maior inteiro aceito pelo SQLite; acima disso a consulta estoura
+
 def _ler_desde(request):
     bruto = request.GET.get('desde')
     if bruto in (None, ''):
         return None
+    # Só dígitos ASCII e tamanho limitado: rejeita sinais, espaços, dígitos unicode e números gigantes
+    # antes de converter.
+    if len(bruto) > 19 or not (bruto.isascii() and bruto.isdigit()):
+        raise ValueError('desde inválido')
     valor = int(bruto)
-    if valor < 0:
-        raise ValueError('desde negativo')
+    if valor > ID_MAXIMO:
+        raise ValueError('desde fora da faixa')
     return valor
-
 
 @require_GET
 @never_cache
