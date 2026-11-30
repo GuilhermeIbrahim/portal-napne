@@ -1,4 +1,4 @@
-adminlte-django==0.2.0
+adminlte-django==0.3.3
 asgiref==3.12.1
 certifi==2026.10.18
 cffi==2.1.1
