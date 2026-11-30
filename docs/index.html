@@ -1,0 +1,876 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Manual do Usuário — Portal NAPNE</title>
+<meta name="description" content="Manual do usuário do Portal NAPNE (IFRN, Campus São Paulo do Potengi): como entrar, acompanhar notícias, enviar e acompanhar PEIs, enviar feedbacks e usar o painel da equipe.">
+<meta name="theme-color" content="#903888">
+<link rel="icon" type="image/png" href="data:image/png;base64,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">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Open+Sans:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --roxo:#903888; --roxo-esc:#7a2e78; --roxo-prof:#4e1f4d;
+  --vermelho:#d02030; --laranja:#e89020; --amarelo:#f4d814; --verde:#609838; --azul:#1898a8;
+  --bg:#f5f2fa; --card:#ffffff; --texto:#1b2038; --suave:#5a607a; --titulo:#3b4565;
+  --borda:#d9d3e6; --lav:#e1daec; --link:#7a2e78; --codigo:#efeaf6;
+  --dica-bg:#e8f5ee; --dica-bd:#3f7a22; --aviso-bg:#fff4e0; --aviso-bd:#9a5400;
+  --imp-bg:#fbe9ec; --imp-bd:#b8192a; --info-bg:#e5f3f6; --info-bd:#0b6b80;
+  --faixa:linear-gradient(90deg,var(--roxo) 0 16.66%,var(--vermelho) 0 33.33%,var(--laranja) 0 50%,var(--amarelo) 0 66.66%,var(--verde) 0 83.33%,var(--azul) 0 100%);
+  --fonte-t:"Montserrat","Segoe UI",system-ui,-apple-system,Arial,sans-serif;
+  --fonte:"Open Sans","Segoe UI",system-ui,-apple-system,Arial,sans-serif;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-tema="claro"]){
+    --bg:#15111c; --card:#201a2b; --texto:#ece8f3; --suave:#aaa3bb; --titulo:#e3d9f1;
+    --borda:#3a3150; --lav:#2c2340; --link:#d9a8d4; --codigo:#2b2339;
+    --dica-bg:#17301f; --dica-bd:#7fc060; --aviso-bg:#3a2a10; --aviso-bd:#e89020;
+    --imp-bg:#3b1820; --imp-bd:#ff7d8a; --info-bg:#10303a; --info-bd:#5ec7d8;
+  }
+}
+:root[data-tema="escuro"]{
+  --bg:#15111c; --card:#201a2b; --texto:#ece8f3; --suave:#aaa3bb; --titulo:#e3d9f1;
+  --borda:#3a3150; --lav:#2c2340; --link:#d9a8d4; --codigo:#2b2339;
+  --dica-bg:#17301f; --dica-bd:#7fc060; --aviso-bg:#3a2a10; --aviso-bd:#e89020;
+  --imp-bg:#3b1820; --imp-bd:#ff7d8a; --info-bg:#10303a; --info-bd:#5ec7d8;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:5.5rem}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--texto);font-family:var(--fonte);font-size:1.0625rem;line-height:1.65}
+a{color:var(--link);text-underline-offset:.18em}
+a:hover{text-decoration-thickness:2px}
+:focus-visible{outline:3px solid var(--azul);outline-offset:2px;border-radius:4px}
+.pular{position:absolute;left:-999px;top:0;background:var(--roxo-prof);color:#fff;padding:.6rem 1rem;z-index:100;border-radius:0 0 8px 0}
+.pular:focus{left:0}
+.faixa{height:6px;background:var(--faixa)}
+
+/* ---------- topo ---------- */
+.topo{background:linear-gradient(135deg,var(--roxo-prof),var(--roxo-esc) 60%,var(--roxo));color:#fff}
+.topo .in{max-width:1180px;margin:0 auto;padding:2.2rem 1.25rem 2.6rem;display:flex;gap:1.4rem;align-items:center;flex-wrap:wrap}
+.topo img{width:88px;height:88px;border-radius:18px;background:#fff;padding:6px;flex:none}
+.topo h1{font-family:var(--fonte-t);font-weight:800;font-size:clamp(1.7rem,4vw,2.5rem);line-height:1.15;margin:0}
+.topo p{margin:.35rem 0 0;opacity:.92;max-width:46rem}
+.topo .sel{font-family:var(--fonte-t);font-weight:600;font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;opacity:.85;margin-bottom:.35rem}
+
+/* ---------- layout ---------- */
+.pagina{max-width:1180px;margin:0 auto;padding:0 1.25rem 4rem;display:grid;grid-template-columns:270px minmax(0,1fr);gap:2.4rem}
+.lateral{position:sticky;top:1rem;align-self:start;max-height:calc(100vh - 2rem);overflow:auto;padding:1.4rem 0 1rem}
+.lateral h2{font-family:var(--fonte-t);font-size:.78rem;letter-spacing:.09em;text-transform:uppercase;color:var(--suave);margin:0 0 .6rem}
+.lateral ol{list-style:none;margin:0;padding:0}
+.lateral a{display:block;padding:.38rem .75rem;border-left:3px solid transparent;color:var(--texto);text-decoration:none;font-size:.95rem;border-radius:0 8px 8px 0}
+.lateral a:hover{background:var(--lav)}
+.lateral a.ativo{border-left-color:var(--roxo);background:var(--lav);font-weight:700;color:var(--titulo)}
+.lateral .sub a{padding-left:1.5rem;font-size:.88rem;color:var(--suave)}
+.lateral .sub a.ativo{color:var(--titulo)}
+.tema{margin-top:1rem;font:inherit;font-size:.85rem;background:var(--card);color:var(--texto);border:1px solid var(--borda);border-radius:999px;padding:.35rem .9rem;cursor:pointer}
+.tema:hover{border-color:var(--roxo)}
+.menu-mobile{display:none}
+
+main{min-width:0;padding-top:1.6rem}
+section{margin:0 0 3rem}
+h2,h3,h4{font-family:var(--fonte-t);color:var(--titulo);line-height:1.25}
+h2{font-size:1.65rem;margin:0 0 1rem;padding-bottom:.55rem;border-bottom:3px solid transparent;border-image:var(--faixa) 1;font-weight:800}
+h3{font-size:1.2rem;margin:2rem 0 .6rem;font-weight:700}
+h4{font-size:1.02rem;margin:1.3rem 0 .4rem}
+p,ul,ol{margin:.6rem 0}
+li{margin:.3rem 0}
+.lead{font-size:1.12rem;color:var(--texto)}
+code,kbd{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.9em;background:var(--codigo);border-radius:5px;padding:.08em .4em}
+kbd{border:1px solid var(--borda);border-bottom-width:2px}
+.btn-fake{display:inline-block;font-family:var(--fonte);font-size:.88em;font-weight:700;background:var(--roxo);color:#fff;border-radius:6px;padding:.05em .6em;white-space:nowrap}
+.btn-fake.claro{background:var(--card);color:var(--roxo-esc);border:1px solid var(--roxo)}
+.btn-fake.verde{background:var(--verde-esc,#3f7a22)}
+.btn-fake.verm{background:#b8192a}
+.menu-nome{font-weight:700;color:var(--titulo)}
+
+/* ---------- cartões de perfil ---------- */
+.perfis{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:1rem;margin:1.2rem 0 0}
+.perfil{display:block;background:var(--card);border:1px solid var(--borda);border-top:6px solid var(--cor);border-radius:12px;padding:1rem 1.1rem;text-decoration:none;color:var(--texto);transition:transform .15s,box-shadow .15s}
+.perfil:hover{transform:translateY(-3px);box-shadow:0 8px 22px rgba(78,31,77,.18)}
+.perfil strong{display:block;font-family:var(--fonte-t);font-size:1.05rem;color:var(--titulo)}
+.perfil span{display:block;font-size:.92rem;color:var(--suave);margin-top:.25rem}
+.perfil em{display:block;font-style:normal;font-size:.85rem;font-weight:700;color:var(--link);margin-top:.5rem}
+
+/* ---------- caixas ---------- */
+.caixa{border-left:6px solid var(--bd);background:var(--bgc);border-radius:0 10px 10px 0;padding:.8rem 1.05rem;margin:1.1rem 0}
+.caixa>strong:first-child{display:block;font-family:var(--fonte-t);font-size:.82rem;letter-spacing:.06em;text-transform:uppercase;margin-bottom:.15rem}
+.caixa p{margin:.3rem 0}
+.dica{--bd:var(--dica-bd);--bgc:var(--dica-bg)}
+.aviso{--bd:var(--aviso-bd);--bgc:var(--aviso-bg)}
+.importante{--bd:var(--imp-bd);--bgc:var(--imp-bg)}
+.info{--bd:var(--info-bd);--bgc:var(--info-bg)}
+
+/* ---------- passos ---------- */
+ol.passos{list-style:none;counter-reset:p;margin:1rem 0;padding:0}
+ol.passos>li{counter-increment:p;position:relative;padding:.15rem 0 .5rem 3rem;margin:.6rem 0}
+ol.passos>li::before{content:counter(p);position:absolute;left:0;top:.05rem;width:2.1rem;height:2.1rem;border-radius:50%;background:var(--roxo);color:#fff;font-family:var(--fonte-t);font-weight:700;display:grid;place-items:center;font-size:.95rem}
+ol.passos>li::after{content:"";position:absolute;left:1.02rem;top:2.25rem;bottom:-.4rem;width:2px;background:var(--lav)}
+ol.passos>li:last-child::after{display:none}
+
+/* ---------- tabelas ---------- */
+.tabela{overflow-x:auto;margin:1rem 0;border:1px solid var(--borda);border-radius:12px;background:var(--card)}
+table{border-collapse:collapse;width:100%;font-size:.95rem}
+caption{text-align:left;padding:.7rem 1rem;font-family:var(--fonte-t);font-weight:700;color:var(--titulo)}
+th,td{padding:.6rem .9rem;text-align:left;vertical-align:top;border-top:1px solid var(--borda)}
+thead th{background:var(--lav);color:var(--titulo);font-family:var(--fonte-t);font-size:.82rem;letter-spacing:.03em;border-top:0}
+td.c,th.c{text-align:center}
+.sim{color:var(--dica-bd);font-weight:800}
+.nao{color:var(--suave)}
+.parc{color:var(--aviso-bd);font-weight:700}
+
+/* ---------- selos de status ---------- */
+.selo{display:inline-block;border-radius:999px;padding:.1em .75em;font-size:.85rem;font-weight:700;white-space:nowrap}
+.selo.analise{background:#ffc107;color:#000}
+.selo.analisado{background:#198754;color:#fff}
+.selo.devolvido{background:#dc3545;color:#fff}
+.selo.ajustes{background:#0dcaf0;color:#000}
+
+/* ---------- fluxo ---------- */
+.fluxo{background:var(--card);border:1px solid var(--borda);border-radius:14px;padding:1.2rem;margin:1.2rem 0}
+.fluxo svg{width:100%;height:auto;display:block}
+.fluxo text{font-family:var(--fonte);fill:var(--texto)}
+.fluxo .cx{fill:var(--card);stroke:var(--borda);stroke-width:1.5}
+.fluxo .ln{stroke:var(--suave);stroke-width:2;fill:none}
+.fluxo .ponta{fill:var(--suave)}
+.fluxo .leg{fill:var(--suave);font-size:12.5px}
+
+/* ---------- detalhes / faq ---------- */
+details{background:var(--card);border:1px solid var(--borda);border-radius:10px;margin:.6rem 0;padding:0}
+summary{cursor:pointer;padding:.8rem 1rem;font-weight:700;color:var(--titulo);list-style:none;display:flex;justify-content:space-between;gap:1rem;align-items:center}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-size:1.4rem;line-height:1;color:var(--roxo);flex:none}
+details[open] summary::after{content:"−"}
+details>div{padding:0 1rem .9rem}
+details[open]{border-color:var(--roxo)}
+
+.grade{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:1rem;margin:1rem 0}
+.mini{background:var(--card);border:1px solid var(--borda);border-radius:12px;padding:.9rem 1.1rem}
+.mini h4{margin:.1rem 0 .3rem}
+.mini p{margin:.2rem 0;font-size:.97rem}
+
+dl.glos dt{font-weight:700;color:var(--titulo);margin-top:.9rem;font-family:var(--fonte-t);font-size:.98rem}
+dl.glos dd{margin:.1rem 0 0}
+
+.rodape{background:var(--roxo-prof);color:#e9def0;margin-top:2rem}
+.rodape .in{max-width:1180px;margin:0 auto;padding:1.6rem 1.25rem;font-size:.95rem}
+.rodape a{color:#fff}
+.voltar{position:fixed;right:1rem;bottom:1rem;background:var(--roxo);color:#fff;border:0;border-radius:999px;padding:.6rem 1rem;font:inherit;font-weight:700;font-size:.9rem;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.3);opacity:0;pointer-events:none;transition:opacity .2s}
+.voltar.vis{opacity:1;pointer-events:auto}
+
+/* ---------- celular ---------- */
+@media (max-width:900px){
+  .pagina{grid-template-columns:minmax(0,1fr);gap:0}
+  .lateral{display:none}
+  .menu-mobile{display:block;position:sticky;top:0;z-index:20;background:var(--card);border-bottom:1px solid var(--borda);margin:0 -1.25rem;padding:0 1.25rem}
+  .menu-mobile summary{padding:.7rem 0}
+  .menu-mobile{border-radius:0;border-left:0;border-right:0;border-top:0}
+  .menu-mobile ol{list-style:none;margin:0 0 .8rem;padding:0;max-height:60vh;overflow:auto}
+  .menu-mobile a{display:block;padding:.45rem .2rem;text-decoration:none;color:var(--texto)}
+  .menu-mobile .sub a{padding-left:1.2rem;color:var(--suave);font-size:.92rem}
+  h2{font-size:1.4rem}
+}
+@media print{
+  body{background:#fff;color:#000;font-size:11pt}
+  .lateral,.menu-mobile,.voltar,.pular,.tema{display:none!important}
+  .pagina{display:block}
+  details{border:0} details>div{display:block}
+  details:not([open])>div{display:block}
+  section{break-inside:avoid-page}
+  a{color:#000}
+}
+</style>
+</head>
+<body>
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+<div class="faixa" aria-hidden="true"></div>
+
+<header class="topo" id="inicio">
+  <div class="in">
+    <img src="data:image/png;base64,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" alt="Logotipo do NAPNE">
+    <div>
+      <div class="sel">IFRN · Campus São Paulo do Potengi</div>
+      <h1>Manual do Usuário<br>Portal NAPNE</h1>
+      <p>Guia passo a passo para entrar no portal, acompanhar notícias, enviar e acompanhar o PEI, falar com o NAPNE e usar o painel da equipe.</p>
+    </div>
+  </div>
+</header>
+
+<div class="pagina">
+
+  <nav class="lateral" aria-label="Sumário do manual">
+    <h2>Neste manual</h2>
+    <ol>
+      <li><a href="#apresentacao">1. Apresentação</a></li>
+      <li><a href="#perfis">2. Perfis e acesso</a></li>
+      <li class="sub"><ol>
+        <li><a href="#entrar-suap">Entrar com o SUAP</a></li>
+        <li><a href="#entrar-napne">Entrar como NAPNE</a></li>
+        <li><a href="#permissoes">Quem pode o quê</a></li>
+      </ol></li>
+      <li><a href="#navegacao">3. Conhecendo as telas</a></li>
+      <li><a href="#todos">4. Recursos para todos</a></li>
+      <li class="sub"><ol>
+        <li><a href="#noticias">Notícias e pesquisa</a></li>
+        <li><a href="#sobre">Sobre o NAPNE</a></li>
+        <li><a href="#comentarios">Comentários</a></li>
+        <li><a href="#feedback-privado">Feedback privado</a></li>
+        <li><a href="#notificacoes">Notificações</a></li>
+      </ol></li>
+      <li><a href="#professores">5. Professores: o PEI</a></li>
+      <li class="sub"><ol>
+        <li><a href="#enviar-pei">Enviar um PEI</a></li>
+        <li><a href="#acompanhar-pei">Acompanhar o andamento</a></li>
+        <li><a href="#nova-versao">Enviar nova versão</a></li>
+      </ol></li>
+      <li><a href="#equipe">6. Equipe do NAPNE</a></li>
+      <li class="sub"><ol>
+        <li><a href="#painel">O painel</a></li>
+        <li><a href="#publicar">Publicar notícias</a></li>
+        <li><a href="#analisar-pei">Analisar PEIs</a></li>
+        <li><a href="#solicitacoes">Aprovar novos membros</a></li>
+        <li><a href="#responder">Responder feedbacks</a></li>
+        <li><a href="#enviar-notificacao">Enviar notificações</a></li>
+        <li><a href="#editar-sobre">Editar “Sobre o NAPNE”</a></li>
+      </ol></li>
+      <li><a href="#privacidade">7. Privacidade e segurança</a></li>
+      <li><a href="#duvidas">8. Dúvidas e problemas</a></li>
+      <li><a href="#glossario">9. Glossário</a></li>
+      <li><a href="#creditos">10. Créditos</a></li>
+    </ol>
+    <button class="tema" type="button" id="alternar-tema" aria-pressed="false">Alternar tema claro/escuro</button>
+  </nav>
+
+  <main id="conteudo" tabindex="-1">
+
+    <details class="menu-mobile">
+      <summary>Sumário do manual</summary>
+      <ol>
+        <li><a href="#apresentacao">1. Apresentação</a></li>
+        <li><a href="#perfis">2. Perfis e acesso</a></li>
+        <li class="sub"><a href="#entrar-suap">Entrar com o SUAP</a></li>
+        <li class="sub"><a href="#entrar-napne">Entrar como NAPNE</a></li>
+        <li class="sub"><a href="#permissoes">Quem pode o quê</a></li>
+        <li><a href="#navegacao">3. Conhecendo as telas</a></li>
+        <li><a href="#todos">4. Recursos para todos</a></li>
+        <li class="sub"><a href="#noticias">Notícias e pesquisa</a></li>
+        <li class="sub"><a href="#comentarios">Comentários</a></li>
+        <li class="sub"><a href="#feedback-privado">Feedback privado</a></li>
+        <li class="sub"><a href="#notificacoes">Notificações</a></li>
+        <li><a href="#professores">5. Professores: o PEI</a></li>
+        <li><a href="#equipe">6. Equipe do NAPNE</a></li>
+        <li><a href="#privacidade">7. Privacidade e segurança</a></li>
+        <li><a href="#duvidas">8. Dúvidas e problemas</a></li>
+        <li><a href="#glossario">9. Glossário</a></li>
+        <li><a href="#creditos">10. Créditos</a></li>
+      </ol>
+    </details>
+
+    <!-- ===================== 1 ===================== -->
+    <section id="apresentacao">
+      <h2>1. Apresentação</h2>
+      <p class="lead">O <strong>Portal NAPNE</strong> é o site do Núcleo de Atendimento às Pessoas com Necessidades Educacionais Específicas (NAPNE) do IFRN, Campus São Paulo do Potengi. Ele reúne em um só lugar a divulgação das ações do núcleo, o envio e o acompanhamento do <strong>Plano Educacional Individualizado (PEI)</strong> e a comunicação com a comunidade acadêmica.</p>
+
+      <h3>O que dá para fazer no portal</h3>
+      <div class="grade">
+        <div class="mini"><h4>Ler as notícias</h4><p>Acompanhar as ações, eventos e avisos do NAPNE. Não precisa de login.</p></div>
+        <div class="mini"><h4>Falar com o NAPNE</h4><p>Comentar nas notícias ou enviar uma mensagem privada à equipe. Precisa de login.</p></div>
+        <div class="mini"><h4>Receber avisos</h4><p>Notificações dentro do portal, inclusive quando o PEI é analisado ou quando o NAPNE responde você.</p></div>
+        <div class="mini"><h4>Enviar o PEI</h4><p>Professores enviam o PEI pelo portal e acompanham a análise do NAPNE até a conclusão.</p></div>
+        <div class="mini"><h4>Gerir o portal</h4><p>A equipe do NAPNE publica notícias, analisa PEIs, responde feedbacks e envia notificações.</p></div>
+      </div>
+
+      <h3>Como usar este manual</h3>
+      <p>Cada pessoa usa o portal de um jeito, conforme o seu <strong>perfil</strong>. Escolha o seu abaixo para ir direto ao que interessa. Os capítulos 2, 3 e 4 valem para todo mundo.</p>
+      <div class="perfis">
+        <a class="perfil" href="#todos" style="--cor:var(--azul)"><strong>Visitante</strong><span>Quem ainda não entrou: lê notícias e conhece o NAPNE.</span><em>Ver recursos →</em></a>
+        <a class="perfil" href="#todos" style="--cor:var(--verde)"><strong>Estudante</strong><span>Entra pelo SUAP, comenta, envia feedback e recebe avisos.</span><em>Ver recursos →</em></a>
+        <a class="perfil" href="#professores" style="--cor:var(--laranja)"><strong>Professor(a)</strong><span>Entra pelo SUAP e envia o PEI dos estudantes.</span><em>Ver o capítulo do PEI →</em></a>
+        <a class="perfil" href="#equipe" style="--cor:var(--roxo)"><strong>Equipe do NAPNE</strong><span>Usa o painel para publicar, analisar e responder.</span><em>Ver o painel →</em></a>
+      </div>
+
+      <div class="caixa info">
+        <strong>Sobre os nomes das telas</strong>
+        <p>Neste manual, o nome de botões e menus aparece <span class="menu-nome">em negrito</span>, exatamente como está escrito no portal. Se o seu NAPNE tiver personalizado algum texto, o sentido continua o mesmo.</p>
+      </div>
+    </section>
+
+    <!-- ===================== 2 ===================== -->
+    <section id="perfis">
+      <h2>2. Perfis e formas de acesso</h2>
+      <p>O portal reconhece quatro situações. O que você enxerga e consegue fazer depende delas.</p>
+
+      <div class="tabela">
+        <table>
+          <caption>Perfis do portal</caption>
+          <thead><tr><th>Perfil</th><th>Como é identificado</th><th>Como entra</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Visitante</strong></td><td>Qualquer pessoa sem login.</td><td>Não precisa entrar para ler.</td></tr>
+            <tr><td><strong>Estudante</strong></td><td>Vínculo de <em>Aluno</em> no SUAP.</td><td><span class="btn-fake claro">Entrar com SUAP</span></td></tr>
+            <tr><td><strong>Professor(a)</strong></td><td>Vínculo de <em>Servidor</em> no SUAP.</td><td><span class="btn-fake claro">Entrar com SUAP</span></td></tr>
+            <tr><td><strong>Equipe do NAPNE</strong></td><td>Conta própria do portal, <strong>aprovada</strong> por quem já é do NAPNE.</td><td><span class="btn-fake claro">Entrar como NAPNE</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="caixa dica">
+        <strong>Dica</strong>
+        <p>Seu perfil é definido <strong>automaticamente</strong> pelo vínculo que o SUAP informa a cada login. Você não escolhe o perfil, e por isso estudantes não conseguem ver as telas de professores nem do painel.</p>
+      </div>
+
+      <h3 id="entrar-suap">Entrar com o SUAP (estudantes e professores)</h3>
+      <ol class="passos">
+        <li>Abra o portal e, no canto superior direito, clique em <span class="btn-fake">Entrar com SUAP</span>.</li>
+        <li>Você será levado ao site do <strong>SUAP</strong>. Informe lá a sua matrícula/usuário e a sua senha do SUAP e autorize o acesso.</li>
+        <li>Pronto: você volta ao portal já logado. No topo aparece <strong>“Olá, seu nome”</strong> e o botão <span class="btn-fake claro">Sair</span>.</li>
+      </ol>
+      <div class="caixa info">
+        <strong>Sua senha do SUAP</strong>
+        <p>A senha é digitada <strong>no próprio site do SUAP</strong>, não no portal. O portal recebe apenas os dados de identificação e o e-mail que o SUAP libera (nome, matrícula, e-mail e tipo de vínculo).</p>
+      </div>
+
+      <h3 id="entrar-napne">Entrar como NAPNE (servidores da equipe)</h3>
+      <p>A equipe do NAPNE usa uma conta do próprio portal, com <strong>nome de usuário</strong> e <strong>senha</strong>. Ela precisa ser criada uma vez e <strong>aprovada</strong> por alguém que já faz parte do NAPNE.</p>
+
+      <h4>Primeira vez: criar o cadastro</h4>
+      <ol class="passos">
+        <li>Clique em <span class="btn-fake claro">Cadastro NAPNE</span> no topo do portal.</li>
+        <li>Preencha <strong>Nome</strong>, <strong>Sobrenome</strong>, <strong>E-mail</strong> (use um que você acessa com frequência), <strong>Nome de usuário</strong> (letras, números e os símbolos <code>@ . + - _</code>, sem espaços), <strong>Senha</strong> e <strong>Confirme a senha</strong>.</li>
+        <li>Conforme você digita a senha, um quadro mostra as regras e marca o que já foi atendido: pelo menos 8 caracteres, não ser formada só por números, não ser parecida com seu nome, usuário ou e-mail e não ser uma senha muito comum (como <code>12345678</code>).</li>
+        <li>Envie o formulário. A conta é criada e você já entra logado, mas aparece no topo o aviso <span class="selo analise">Cadastro NAPNE em análise</span>.</li>
+        <li>Aguarde: um membro do NAPNE precisa aprovar o seu pedido (veja <a href="#solicitacoes">Aprovar novos membros</a>). Depois da aprovação, o item <strong>Painel do NAPNE</strong> aparece no menu.</li>
+      </ol>
+      <div class="caixa aviso">
+        <strong>Se o cadastro for recusado</strong>
+        <p>O aviso muda para <span class="selo devolvido">Cadastro NAPNE recusado</span> e o painel não é liberado. Fale com a equipe do NAPNE para entender o motivo.</p>
+      </div>
+      <div class="caixa info">
+        <strong>E o primeiro membro?</strong>
+        <p>Como a aprovação é feita por quem já é do NAPNE, o primeiro acesso da equipe precisa ser liberado por quem <strong>administra o sistema</strong> (pela área administrativa do portal). Se você é o responsável técnico, veja o <code>README</code> do projeto.</p>
+      </div>
+
+      <h4>Nos próximos acessos</h4>
+      <ol class="passos">
+        <li>Clique em <span class="btn-fake claro">Entrar como NAPNE</span>.</li>
+        <li>Digite o seu <strong>Nome de usuário</strong> e a <strong>Senha</strong> e confirme.</li>
+      </ol>
+      <div class="caixa aviso">
+        <strong>Muitas tentativas erradas</strong>
+        <p>Por segurança, depois de várias senhas erradas seguidas o portal pede que você <strong>aguarde um tempo</strong> antes de tentar de novo, e esse tempo aumenta se os erros continuarem. Durante a espera, nem a senha certa é aceita. É só esperar o tempo informado na tela.</p>
+      </div>
+
+      <h3 id="permissoes">Quem pode fazer o quê</h3>
+      <div class="tabela">
+        <table>
+          <caption>Resumo de permissões</caption>
+          <thead><tr><th>Recurso</th><th class="c">Visitante</th><th class="c">Estudante</th><th class="c">Professor(a)</th><th class="c">NAPNE</th></tr></thead>
+          <tbody>
+            <tr><td>Ler notícias, pesquisar e ver “Sobre o NAPNE”</td><td class="c sim">✔</td><td class="c sim">✔</td><td class="c sim">✔</td><td class="c sim">✔</td></tr>
+            <tr><td>Comentar em notícias</td><td class="c nao">—</td><td class="c sim">✔</td><td class="c sim">✔</td><td class="c sim">✔</td></tr>
+            <tr><td>Enviar feedback privado ao NAPNE</td><td class="c nao">—</td><td class="c sim">✔</td><td class="c sim">✔</td><td class="c sim">✔</td></tr>
+            <tr><td>Receber e ler notificações</td><td class="c nao">—</td><td class="c sim">✔</td><td class="c sim">✔</td><td class="c sim">✔</td></tr>
+            <tr><td>Enviar PEI e acompanhar os próprios PEIs</td><td class="c nao">—</td><td class="c nao">—</td><td class="c sim">✔</td><td class="c nao">—</td></tr>
+            <tr><td>Ver todos os PEIs, analisar, devolver e baixar</td><td class="c nao">—</td><td class="c nao">—</td><td class="c nao">—</td><td class="c sim">✔</td></tr>
+            <tr><td>Publicar, editar e excluir notícias</td><td class="c nao">—</td><td class="c nao">—</td><td class="c nao">—</td><td class="c sim">✔</td></tr>
+            <tr><td>Responder feedbacks e excluir comentários de qualquer pessoa</td><td class="c nao">—</td><td class="c nao">—</td><td class="c nao">—</td><td class="c sim">✔</td></tr>
+            <tr><td>Enviar notificações e editar “Sobre o NAPNE”</td><td class="c nao">—</td><td class="c nao">—</td><td class="c nao">—</td><td class="c sim">✔</td></tr>
+            <tr><td>Aprovar ou recusar novos membros do NAPNE</td><td class="c nao">—</td><td class="c nao">—</td><td class="c nao">—</td><td class="c sim">✔</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Se você tentar abrir uma tela que não é do seu perfil, o portal mostra uma página de <strong>acesso negado (403)</strong>. Isso é proteção, não erro: veja <a href="#duvidas">Dúvidas e problemas</a>.</p>
+    </section>
+
+    <!-- ===================== 3 ===================== -->
+    <section id="navegacao">
+      <h2>3. Conhecendo as telas</h2>
+      <p>Todas as páginas do portal têm a mesma estrutura:</p>
+      <ul>
+        <li><strong>Barra superior (menu):</strong> logotipo “Portal NAPNE”, links de navegação e, à direita, as opções de entrar ou sair. Em telas pequenas (celular), o menu fica recolhido atrás do botão de três linhas.</li>
+        <li><strong>Faixa colorida:</strong> a assinatura visual do NAPNE, logo abaixo do menu.</li>
+        <li><strong>Conteúdo:</strong> a área principal. Mensagens de sucesso, aviso ou erro aparecem no topo dela, em uma caixa colorida que você pode fechar no <strong>×</strong>.</li>
+        <li><strong>Rodapé:</strong> identificação do NAPNE e o link para o <a href="#privacidade">Aviso de Privacidade</a>.</li>
+      </ul>
+
+      <div class="tabela">
+        <table>
+          <caption>Itens do menu superior</caption>
+          <thead><tr><th>Item</th><th>Quem vê</th><th>Para que serve</th></tr></thead>
+          <tbody>
+            <tr><td><span class="menu-nome">Notícias</span></td><td>Todos</td><td>Página inicial, com as notícias e a pesquisa.</td></tr>
+            <tr><td><span class="menu-nome">Sobre o NAPNE</span></td><td>Todos</td><td>Apresentação do núcleo.</td></tr>
+            <tr><td><span class="menu-nome">Notificações</span> 🔔</td><td>Quem está logado</td><td>Seus avisos. Um selo amarelo mostra quantos ainda não foram lidos.</td></tr>
+            <tr><td><span class="menu-nome">Feedback privado</span></td><td>Quem está logado</td><td>Enviar mensagem só para a equipe do NAPNE.</td></tr>
+            <tr><td><span class="menu-nome">PEIs</span> ▾</td><td>Professores</td><td>Submenu com <strong>Enviar PEI</strong> e <strong>Meus PEIs</strong>.</td></tr>
+            <tr><td><span class="menu-nome">Painel do NAPNE</span></td><td>Equipe do NAPNE aprovada</td><td>Área de gestão do portal.</td></tr>
+            <tr><td><span class="btn-fake claro">Entrar com SUAP</span> · <span class="btn-fake claro">Entrar como NAPNE</span> · <span class="btn-fake claro">Cadastro NAPNE</span></td><td>Visitantes</td><td>Formas de entrar (capítulo 2).</td></tr>
+            <tr><td><span class="btn-fake claro">Sair</span></td><td>Quem está logado</td><td>Encerra a sessão.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="caixa dica">
+        <strong>Acessibilidade</strong>
+        <p>O portal foi feito para funcionar em computador, tablet e celular, e pode ser usado só com o teclado: ao apertar <kbd>Tab</kbd> logo ao abrir uma página, aparece o link <strong>“Pular para o conteúdo”</strong>, que leva direto à parte principal sem passar pelo menu. As imagens têm texto alternativo e as caixas de aviso são lidas por leitores de tela.</p>
+      </div>
+      <div class="caixa aviso">
+        <strong>Sair com segurança</strong>
+        <p>Em computadores compartilhados (laboratórios, biblioteca), clique sempre em <span class="btn-fake claro">Sair</span> ao terminar. A sessão também é encerrada quando o navegador é fechado.</p>
+      </div>
+    </section>
+
+    <!-- ===================== 4 ===================== -->
+    <section id="todos">
+      <h2>4. Recursos para todos</h2>
+
+      <h3 id="noticias">Notícias e pesquisa</h3>
+      <p>A página inicial (<span class="menu-nome">Notícias</span>) mostra um banner com os eventos oficiais do NAPNE e, abaixo, as notícias em cartões, da mais recente para a mais antiga. São <strong>9 notícias por página</strong>; use os botões <strong>Anterior</strong>, <strong>Próxima</strong> e os números no fim da página para navegar.</p>
+      <h4>Ler uma notícia</h4>
+      <ol class="passos">
+        <li>Clique no cartão da notícia desejada.</li>
+        <li>A página mostra a imagem de capa (quando houver), o título, a data de publicação e o texto completo.</li>
+        <li>Para voltar, use o caminho no alto da página (<em>Notícias › título</em>) ou o link <strong>« Voltar para notícias</strong>.</li>
+      </ol>
+      <h4>Pesquisar notícias</h4>
+      <ol class="passos">
+        <li>Clique no campo <strong>“Pesquisar notícias…”</strong>, no alto da página inicial.</li>
+        <li>Comece a digitar. Enquanto você escreve, o portal sugere as notícias cujo <strong>título ou texto</strong> contêm o termo.</li>
+        <li>Clique em uma sugestão para abrir a notícia. Se nada combinar, aparece “Nenhuma notícia encontrada.”</li>
+      </ol>
+      <div class="caixa info">
+        <strong>Notícias novas aparecem sozinhas</strong>
+        <p>Com a página inicial aberta, o portal verifica de tempos em tempos se há notícias novas e mostra um aviso. Você não precisa recarregar a página.</p>
+      </div>
+
+      <h3 id="sobre">Sobre o NAPNE</h3>
+      <p>O item <span class="menu-nome">Sobre o NAPNE</span> apresenta o núcleo, com texto e, quando a equipe cadastra, um <strong>carrossel de imagens</strong> que passa sozinho (use os pontos ou setas para trocar de imagem). O conteúdo é mantido pela própria equipe do NAPNE.</p>
+
+      <h3 id="comentarios">Comentários nas notícias (feedback público)</h3>
+      <p>Quem está logado pode comentar em qualquer notícia. Os comentários ficam <strong>visíveis para quem abrir a notícia</strong>, junto do seu nome e da data.</p>
+      <h4>Comentar</h4>
+      <ol class="passos">
+        <li>Abra a notícia e clique em <span class="btn-fake claro">Comentar</span>. (Sem login, o botão aparece como <strong>“Faça login para comentar”</strong> e leva à tela de entrada.)</li>
+        <li>Escreva o comentário (até <strong>500 caracteres</strong>) e clique em <span class="btn-fake">Enviar comentário</span>.</li>
+        <li>O comentário aparece em <strong>Comentários</strong>, no fim da notícia.</li>
+      </ol>
+      <h4>Editar ou excluir o seu comentário</h4>
+      <ul>
+        <li>Ao lado do seu comentário aparecem o lápis (<strong>Editar comentário</strong>) e a lixeira (<strong>Excluir comentário</strong>). A exclusão pede confirmação.</li>
+        <li>Um comentário editado mostra <em>“(editado em …)”</em>.</li>
+        <li>Clicar no texto do comentário abre a tela de detalhes, onde você também vê a <strong>resposta do NAPNE</strong>, quando existir. Comentários respondidos mostram a resposta logo abaixo, com a marca <strong>Resposta do NAPNE</strong>.</li>
+      </ul>
+      <div class="caixa aviso">
+        <strong>Comentário é público</strong>
+        <p>Seu nome (ou nome de usuário) e o texto aparecem para qualquer pessoa que abrir a notícia. <strong>Não escreva dados pessoais ou sensíveis</strong> (diagnósticos, documentos, telefone). Para assuntos reservados, use o <a href="#feedback-privado">feedback privado</a>.</p>
+      </div>
+
+      <h3 id="feedback-privado">Feedback privado ao NAPNE</h3>
+      <p>É uma mensagem que <strong>somente você e a equipe do NAPNE</strong> podem ler. Use para dúvidas, sugestões, elogios ou situações que não devem ficar públicas.</p>
+      <h4>Enviar</h4>
+      <ol class="passos">
+        <li>Clique em <span class="menu-nome">Feedback privado</span> no menu. (Ou, dentro de uma notícia, em <span class="btn-fake claro">Enviar feedback privado ao NAPNE</span> — assim a mensagem fica <strong>vinculada àquela notícia</strong>.)</li>
+        <li>Escreva a <strong>Mensagem</strong> (até 500 caracteres) e clique em <span class="btn-fake">Enviar feedback</span>.</li>
+        <li>Na mesma tela, a lista <strong>“Meus feedbacks privados”</strong> reúne tudo o que você já enviou, da mais recente para a mais antiga.</li>
+      </ol>
+      <h4>Editar e ver a resposta</h4>
+      <ul>
+        <li>Use o lápis ao lado de um feedback para editá-lo.</li>
+        <li>Clique no texto para abrir os detalhes. Se o NAPNE responder, a resposta aparece ali e você recebe uma <a href="#notificacoes">notificação</a> com o título <strong>“O NAPNE respondeu ao seu feedback”</strong>.</li>
+      </ul>
+
+      <h3 id="notificacoes">Notificações</h3>
+      <p>As notificações são avisos que o portal mostra para você. Quem está logado vê o sino <strong>🔔 Notificações</strong> no menu; quando há avisos não lidos, um <strong>selo amarelo com o número</strong> aparece ao lado.</p>
+      <ul>
+        <li><strong>Avisos ao vivo:</strong> se chegar uma notificação enquanto você usa o portal, uma pequena janela aparece no canto da tela, com o título e um trecho. Clique nela para abrir ou feche no <strong>×</strong>.</li>
+        <li><strong>Lista:</strong> em <span class="menu-nome">Notificações</span> você vê todas as suas, as não lidas em destaque.</li>
+        <li><strong>Ler:</strong> clique em uma notificação para abrir o texto completo. Ao abrir, ela é marcada como <strong>lida</strong>. Se houver um botão <span class="btn-fake">Abrir</span>, ele leva à tela relacionada (por exemplo, o seu PEI).</li>
+      </ul>
+      <div class="tabela">
+        <table>
+          <caption>Quando você recebe notificações</caption>
+          <thead><tr><th>Situação</th><th>Quem recebe</th></tr></thead>
+          <tbody>
+            <tr><td>A equipe do NAPNE envia um aviso geral</td><td>Todos, só professores, só alunos, só a equipe do NAPNE, ou uma pessoa específica (conforme o aviso)</td></tr>
+            <tr><td>O NAPNE conclui a análise de um PEI (analisado, devolvido ou ajustes solicitados)</td><td>O professor que enviou o PEI</td></tr>
+            <tr><td>O NAPNE responde a um comentário ou feedback privado</td><td>Quem escreveu o comentário ou feedback</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ===================== 5 ===================== -->
+    <section id="professores">
+      <h2>5. Professores: enviar e acompanhar o PEI</h2>
+      <p>O <strong>PEI (Plano Educacional Individualizado)</strong> é enviado ao NAPNE pelo portal, em formato digital. O NAPNE analisa e devolve o resultado pelo próprio portal. Todo o caminho fica registrado: versões do arquivo, decisões e pareceres.</p>
+      <div class="caixa importante">
+        <strong>Cuidado com os dados do estudante</strong>
+        <p>O PEI contém informações pessoais e, muitas vezes, <strong>sensíveis</strong> (LGPD). Só <strong>você</strong> (professor que enviou) e a <strong>equipe do NAPNE</strong> têm acesso. Mesmo assim, <strong>não escreva diagnóstico, laudo ou informações de saúde</strong> nos campos de identificação nem no título.</p>
+      </div>
+
+      <h3 id="enviar-pei">Enviar um PEI</h3>
+      <ol class="passos">
+        <li>No menu, abra <span class="menu-nome">PEIs ▾</span> e clique em <strong>Enviar PEI</strong>. (Se você não for professor, esse menu não aparece.)</li>
+        <li>Na seção <strong>Identificação do estudante</strong>, preencha:
+          <div class="tabela"><table>
+            <thead><tr><th>Campo</th><th>Como preencher</th></tr></thead>
+            <tbody>
+              <tr><td>Nome completo do estudante</td><td>Nome e sobrenome. Ex.: <code>Maria da Silva Souza</code>.</td></tr>
+              <tr><td>Matrícula do estudante</td><td><strong>14 números</strong>. Pontos e hífens digitados são removidos sozinhos. Ex.: <code>20231012345678</code>.</td></tr>
+              <tr><td>Período letivo</td><td>No formato <strong>ano.semestre</strong>. Ex.: <code>2026.1</code> ou <code>2026.2</code>. O portal também entende <code>2026/1</code>, <code>2026-1</code> e <code>2026 1</code>.</td></tr>
+              <tr><td>Curso do estudante</td><td>Nome do curso. Ex.: <em>Técnico em Informática integrado ao Ensino Médio</em>.</td></tr>
+            </tbody></table></div>
+        </li>
+        <li>Na seção <strong>Documento</strong>, preencha o <strong>Título do PEI</strong> (ex.: <code>PEI de Matemática - 7º ano</code>) e escolha o <strong>Arquivo do PEI</strong>.</li>
+        <li>Clique em <span class="btn-fake">Enviar</span>. Se tudo estiver certo, o portal confirma com <strong>“PEI enviado com sucesso!”</strong> e abre a lista <strong>Meus PEIs</strong>, com o PEI no status <span class="selo analise">Em análise</span>.</li>
+      </ol>
+
+      <h4>Regras do arquivo</h4>
+      <ul>
+        <li>Formatos aceitos: <strong>PDF (.pdf)</strong> ou <strong>Word (.docx)</strong>.</li>
+        <li>Tamanho máximo: <strong>10 MB</strong> (valor padrão do portal; o NAPNE pode ajustá-lo — a tela de envio mostra o limite em uso).</li>
+        <li>O portal confere o <strong>conteúdo real</strong> do arquivo, e não só o nome. Um arquivo de outro tipo apenas renomeado para <code>.pdf</code> é recusado.</li>
+      </ul>
+      <div class="caixa aviso">
+        <strong>O título não pode revelar o estudante</strong>
+        <p>O título aparece em listas e avisos. Por isso o portal <strong>recusa</strong> títulos que contenham o nome do estudante (qualquer parte do nome com 3 letras ou mais) ou a matrícula. Use algo como <em>“PEI de Matemática - 7º ano”</em>.</p>
+      </div>
+
+      <h3 id="acompanhar-pei">Acompanhar o andamento</h3>
+      <p>Abra <span class="menu-nome">PEIs ▾ › Meus PEIs</span>. A tabela lista cada PEI que você enviou, com <strong>Estudante, Período, Título, Data de envio e Status</strong>. Clique em <span class="btn-fake claro">Ver</span> para abrir os detalhes.</p>
+
+      <div class="tabela">
+        <table>
+          <caption>Status do PEI</caption>
+          <thead><tr><th>Status</th><th>O que significa</th><th>O que você faz</th></tr></thead>
+          <tbody>
+            <tr><td><span class="selo analise">Em análise</span></td><td>O NAPNE recebeu e ainda não decidiu.</td><td>Aguardar. Você será notificado.</td></tr>
+            <tr><td><span class="selo analisado">Analisado</span></td><td>O NAPNE concluiu a análise.</td><td>Ler o parecer, se houver. Nada mais é necessário.</td></tr>
+            <tr><td><span class="selo devolvido">Devolvido</span></td><td>O NAPNE devolveu o PEI para correção.</td><td>Ler o parecer e <a href="#nova-versao">enviar uma nova versão</a>.</td></tr>
+            <tr><td><span class="selo ajustes">Ajustes solicitados</span></td><td>O NAPNE pediu mudanças pontuais.</td><td>Ler o parecer e <a href="#nova-versao">enviar uma nova versão</a>.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="fluxo" role="img" aria-label="Fluxo do PEI: enviado, fica em análise; o NAPNE decide entre analisado, devolvido ou ajustes solicitados; nos dois últimos casos o professor envia nova versão e o PEI volta para em análise.">
+        <svg viewBox="0 0 760 300" aria-hidden="true">
+          <defs><marker id="seta" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" class="ponta"/></marker></defs>
+          <rect class="cx" x="10" y="115" width="130" height="56" rx="12"/><text x="75" y="140" text-anchor="middle" font-size="14" font-weight="700">Professor envia</text><text x="75" y="158" text-anchor="middle" font-size="12.5">o PEI</text>
+          <rect x="200" y="115" width="130" height="56" rx="12" fill="#ffc107"/><text x="265" y="148" text-anchor="middle" font-size="14" font-weight="700" fill="#000" style="fill:#000">Em análise</text>
+          <rect x="420" y="20" width="150" height="50" rx="12" fill="#198754"/><text x="495" y="50" text-anchor="middle" font-size="14" font-weight="700" style="fill:#fff">Analisado</text>
+          <rect x="420" y="125" width="150" height="50" rx="12" fill="#dc3545"/><text x="495" y="155" text-anchor="middle" font-size="14" font-weight="700" style="fill:#fff">Devolvido</text>
+          <rect x="420" y="230" width="150" height="50" rx="12" fill="#0dcaf0"/><text x="495" y="260" text-anchor="middle" font-size="14" font-weight="700" style="fill:#000">Ajustes solicitados</text>
+          <path class="ln" d="M140 143H198" marker-end="url(#seta)"/>
+          <path class="ln" d="M330 133C375 133 375 45 418 45" marker-end="url(#seta)"/>
+          <path class="ln" d="M330 143H418" marker-end="url(#seta)"/>
+          <path class="ln" d="M330 153C375 153 375 255 418 255" marker-end="url(#seta)"/>
+          <text class="leg" x="350" y="95" text-anchor="end">NAPNE decide</text>
+          <text class="leg" x="590" y="50">Fim do fluxo</text>
+          <path class="ln" d="M570 150H620V205H265V177" marker-end="url(#seta)" stroke-dasharray="6 5"/>
+          <path class="ln" d="M570 255H620V205" stroke-dasharray="6 5"/>
+          <text class="leg" x="440" y="198" text-anchor="middle">Professor envia nova versão</text>
+        </svg>
+      </div>
+
+      <h4>Tela de detalhes do PEI</h4>
+      <ul>
+        <li><strong>Dados do PEI:</strong> data de envio, status e a <strong>versão atual</strong> do arquivo.</li>
+        <li><span class="btn-fake claro">Baixar arquivo atual</span>: baixa a versão mais recente que você enviou.</li>
+        <li><strong>Dados do estudante:</strong> o que você informou no envio.</li>
+        <li><strong>Parecer do NAPNE:</strong> quando o PEI é devolvido ou volta com ajustes, um quadro amarelo mostra o texto do parecer e quem o escreveu.</li>
+        <li><strong>Versões do arquivo e histórico:</strong> todas as versões enviadas e cada mudança de status, com data e autor.</li>
+      </ul>
+
+      <h3 id="nova-versao">Enviar uma nova versão (PEI devolvido ou com ajustes)</h3>
+      <ol class="passos">
+        <li>Você recebe a notificação <strong>“PEI devolvido”</strong> ou <strong>“Ajustes solicitados no PEI”</strong>. Clique em <span class="btn-fake">Abrir</span> (ou vá a <em>Meus PEIs</em>).</li>
+        <li>Leia o <strong>parecer</strong> do NAPNE no quadro amarelo e corrija o documento no seu computador.</li>
+        <li>Clique em <span class="btn-fake">Enviar nova versão</span>.</li>
+        <li>Escolha o <strong>Novo arquivo do PEI</strong> (PDF ou DOCX, mesmas regras) e, se quiser, escreva um <strong>Comentário para o NAPNE</strong> explicando o que foi corrigido (opcional, até 1000 caracteres).</li>
+        <li>Confirme. O PEI volta para <span class="selo analise">Em análise</span> e o NAPNE decide de novo. As versões anteriores ficam guardadas no histórico.</li>
+      </ol>
+      <div class="caixa info">
+        <strong>Só é possível enviar nova versão quando o PEI está “Devolvido” ou “Ajustes solicitados”.</strong>
+        <p>Enquanto está “Em análise” ou já “Analisado”, o botão não aparece. Para um estudante diferente, envie um <strong>novo PEI</strong> em <em>Enviar PEI</em>.</p>
+      </div>
+      <div class="caixa dica">
+        <strong>Dica</strong>
+        <p>Cada acesso ao PEI (ver ou baixar) é registrado para a segurança dos dados, sem guardar o endereço de IP. Isso protege você e o estudante.</p>
+      </div>
+    </section>
+
+    <!-- ===================== 6 ===================== -->
+    <section id="equipe">
+      <h2>6. Equipe do NAPNE</h2>
+      <p>Esta parte é para servidores do NAPNE com conta <strong>aprovada</strong>. As telas descritas aqui só abrem para quem é da equipe; as demais pessoas veem “acesso negado”.</p>
+
+      <h3 id="painel">O painel do NAPNE</h3>
+      <p>Clique em <span class="menu-nome">Painel do NAPNE</span> no menu superior. A página inicial do painel mostra <strong>cartões</strong>, um para cada tarefa, com números que ajudam a priorizar:</p>
+      <div class="tabela">
+        <table>
+          <thead><tr><th>Cartão / item do menu lateral</th><th>O que faz</th><th>O que mostra</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Nova notícia</strong></td><td>Publicar uma notícia no portal.</td><td>Total de notícias publicadas.</td></tr>
+            <tr><td><strong>PEIs recebidos</strong></td><td>Acompanhar e analisar os PEIs dos professores.</td><td>PEIs recebidos e quantos aguardam análise.</td></tr>
+            <tr><td><strong>Solicitações NAPNE</strong></td><td>Aprovar ou recusar pedidos de acesso à equipe.</td><td>Solicitações pendentes.</td></tr>
+            <tr><td><strong>Feedbacks públicos</strong></td><td>Ver e responder comentários nas notícias.</td><td>Comentários recebidos.</td></tr>
+            <tr><td><strong>Feedbacks privados</strong></td><td>Ver e responder mensagens privadas.</td><td>Feedbacks recebidos.</td></tr>
+            <tr><td><strong>Notificações</strong></td><td>Enviar avisos aos usuários.</td><td>Notificações cadastradas.</td></tr>
+            <tr><td><strong>Apresentação do NAPNE</strong></td><td>Editar a tela “Sobre o NAPNE”.</td><td>—</td></tr>
+            <tr><td><strong>Ver site público</strong></td><td>Voltar ao portal como os visitantes o veem.</td><td>—</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>O painel tem um <strong>menu lateral</strong> com os mesmos itens, sempre à mão enquanto você trabalha.</p>
+
+      <h3 id="publicar">Publicar, editar e excluir notícias</h3>
+      <h4>Publicar</h4>
+      <ol class="passos">
+        <li>No painel, clique em <strong>Nova notícia</strong>.</li>
+        <li>Preencha o <strong>Título</strong> (até 100 caracteres) e, se quiser, escolha uma <strong>Imagem de capa</strong>.</li>
+        <li>Escreva o <strong>Conteúdo</strong> no editor de texto. Na barra do editor há: títulos, <strong>negrito</strong>, <em>itálico</em>, <u>sublinhado</u>, listas com marcadores e numeradas, citação, link, <strong>inserir imagem</strong>, <strong>incorporar mídia</strong> (vídeo) e desfazer/refazer.</li>
+        <li>Salve. A notícia já aparece na página inicial para todos.</li>
+      </ol>
+      <h4>Editar ou excluir</h4>
+      <p>Abra a notícia no portal: para a equipe aparecem os botões <span class="btn-fake" style="background:#ffc107;color:#000">Editar</span> e <span class="btn-fake verm">Excluir</span> no rodapé do cartão da notícia. A exclusão pede confirmação e <strong>não pode ser desfeita</strong> (os comentários daquela notícia também somem).</p>
+      <div class="caixa aviso">
+        <strong>O editor aceita apenas conteúdo seguro</strong>
+        <p>Por segurança, ao exibir a notícia o portal remove scripts e recursos que não fazem parte da barra do editor. Se colar conteúdo de outro site, confira se o resultado ficou como esperado. O envio de imagens pelo editor é permitido <strong>somente</strong> a quem é da equipe do NAPNE.</p>
+      </div>
+
+      <h3 id="analisar-pei">Analisar PEIs recebidos</h3>
+      <h4>Encontrar o PEI</h4>
+      <ol class="passos">
+        <li>No painel, abra <strong>PEIs recebidos</strong>. A tabela mostra Estudante (com a matrícula), Período, Título, Professor, Data de envio, Versão e Status.</li>
+        <li>Use os filtros <strong>Filtrar por status</strong> e <strong>Período letivo</strong> e clique em <span class="btn-fake">Filtrar</span>. O botão <span class="btn-fake claro">Limpar</span> remove os filtros.</li>
+        <li>Em cada linha há as ações <strong>Analisar</strong> (quando o PEI está em análise), <strong>Ver PEI</strong> e <strong>Excluir PEI</strong>.</li>
+      </ol>
+      <h4>Registrar a decisão</h4>
+      <ol class="passos">
+        <li>Abra o PEI. A tela mostra o professor, a data, o status, os dados do estudante, as versões, o histórico e <span class="btn-fake claro">Baixar arquivo atual</span> para ler o documento.</li>
+        <li>No quadro <strong>Registrar análise</strong>, escolha a <strong>Decisão</strong>:
+          <ul>
+            <li><strong>Aprovar</strong>: o PEI fica <span class="selo analisado">Analisado</span>. O parecer é opcional.</li>
+            <li><strong>Devolver ao professor</strong>: o PEI fica <span class="selo devolvido">Devolvido</span>. O parecer é <strong>obrigatório</strong>.</li>
+            <li><strong>Solicitar ajustes ao professor</strong>: o PEI fica <span class="selo ajustes">Ajustes solicitados</span>. O parecer é <strong>obrigatório</strong>.</li>
+          </ul>
+        </li>
+        <li>Escreva o <strong>Parecer</strong> (até 2000 caracteres). É este texto que o professor lê no PEI. Explique a decisão e o que precisa ser corrigido.</li>
+        <li>Confirme. O portal registra a decisão no histórico e <strong>notifica automaticamente o professor</strong>.</li>
+      </ol>
+      <ul>
+        <li>Só é possível registrar decisão em PEI <span class="selo analise">Em análise</span>. Quando o professor envia nova versão, o PEI volta a esse status e uma nova decisão pode ser registrada.</li>
+        <li><strong>Editar dados</strong> permite corrigir título e dados do estudante (as mesmas regras do envio valem).</li>
+        <li><strong>Excluir</strong> remove o PEI e também <strong>apaga os arquivos</strong> do servidor. Peça confirmação interna antes de excluir.</li>
+      </ul>
+      <div class="caixa importante">
+        <strong>Acessos ficam registrados</strong>
+        <p>Cada vez que alguém do NAPNE abre o PEI ou baixa um arquivo, o portal registra <em>quem</em>, <em>qual ação</em> e <em>quando</em> (sem endereço de IP). Acesse os PEIs apenas quando houver necessidade do atendimento.</p>
+      </div>
+
+      <h3 id="solicitacoes">Aprovar ou recusar novos membros</h3>
+      <ol class="passos">
+        <li>No painel, abra <strong>Solicitações NAPNE</strong>.</li>
+        <li>A tabela mostra Nome, Usuário, E-mail e a data da solicitação. Confira se a pessoa realmente é do NAPNE.</li>
+        <li>Clique em <span class="btn-fake verde">Aprovar</span> para liberar o painel a ela, ou em <span class="btn-fake verm">Recusar</span>.</li>
+      </ol>
+      <div class="caixa aviso">
+        <strong>Aprovar dá acesso total</strong>
+        <p>Quem é aprovado passa a ver <strong>todos os PEIs</strong> e todos os feedbacks privados. Aprove somente pessoas que você conhece e que integram a equipe.</p>
+      </div>
+
+      <h3 id="responder">Responder feedbacks</h3>
+      <ol class="passos">
+        <li>No painel, abra <strong>Feedbacks públicos</strong> ou <strong>Feedbacks privados</strong>. São 15 por página.</li>
+        <li>Filtre por <strong>sem resposta</strong> ou <strong>respondido</strong> para encontrar o que falta tratar.</li>
+        <li>Clique em <strong>Responder</strong>, escreva a <strong>Resposta do NAPNE</strong> (até 500 caracteres) e salve.</li>
+        <li>O autor recebe a notificação <strong>“O NAPNE respondeu ao seu feedback”</strong>. Cada feedback tem <strong>uma</strong> resposta; para mudar, use <strong>Editar resposta</strong> ou exclua e responda de novo.</li>
+      </ol>
+      <ul>
+        <li>A resposta a um <strong>comentário público</strong> aparece para todos, abaixo do comentário. A resposta a um <strong>feedback privado</strong> só é vista pelo autor e pela equipe.</li>
+        <li>A equipe também pode <strong>excluir</strong> qualquer comentário público (por exemplo, o que expõe dados pessoais).</li>
+      </ul>
+
+      <h3 id="enviar-notificacao">Enviar notificações</h3>
+      <ol class="passos">
+        <li>No painel, abra <strong>Notificações</strong>. A lista mostra o que já foi enviado, com opções para editar e excluir.</li>
+        <li>Clique em criar uma <strong>Nova</strong> notificação e preencha o <strong>Título</strong> (até 100 caracteres) e a <strong>Mensagem</strong>.</li>
+        <li>Em <strong>Enviar para</strong>, escolha o público: <em>Todos os usuários</em>, <em>Todos os professores</em>, <em>Todos os alunos</em>, <em>Todos os membros do NAPNE</em> ou <em>Um usuário específico</em>.</li>
+        <li>Se escolheu <em>Um usuário específico</em>, selecione a pessoa em <strong>Usuário específico</strong>.</li>
+        <li>Clique em enviar. O aviso aparece na hora no sino de quem foi escolhido.</li>
+      </ol>
+      <div class="caixa info">
+        <strong>Avisos de PEI e de respostas são automáticos</strong>
+        <p>Você não precisa criar notificação manual quando analisa um PEI ou responde um feedback. O portal envia sozinho.</p>
+      </div>
+
+      <h3 id="editar-sobre">Editar a tela “Sobre o NAPNE”</h3>
+      <ol class="passos">
+        <li>No painel, abra <strong>Apresentação do NAPNE</strong> (ou, na própria página <em>Sobre o NAPNE</em>, clique em <span class="btn-fake claro">Editar esta página</span>).</li>
+        <li>Altere o <strong>Título</strong> e o <strong>Conteúdo</strong> no editor.</li>
+        <li>Em <strong>Imagens do carrossel</strong>, use os campos vazios para <strong>adicionar</strong> imagens (com <strong>Legenda</strong> e <strong>Ordem de exibição</strong>). Para <strong>remover</strong> uma imagem existente, marque <strong>Excluir</strong> nela.</li>
+        <li>Clique em <span class="btn-fake">Salvar</span>. Use <strong>Ver página pública</strong> para conferir o resultado.</li>
+      </ol>
+    </section>
+
+    <!-- ===================== 7 ===================== -->
+    <section id="privacidade">
+      <h2>7. Privacidade e segurança</h2>
+      <p>O portal trata dados pessoais conforme a <strong>Lei Geral de Proteção de Dados (LGPD, Lei nº 13.709/2018)</strong>. O texto completo está no <strong>Aviso de Privacidade</strong>, acessível pelo link no rodapé de qualquer página. Resumo:</p>
+      <ul>
+        <li><strong>Quem trata os dados:</strong> o IFRN, Campus São Paulo do Potengi, por meio do NAPNE.</li>
+        <li><strong>Para que:</strong> apenas para receber, analisar e acompanhar os PEIs e prestar o atendimento educacional especializado.</li>
+        <li><strong>Quem acessa o PEI:</strong> somente o professor que o enviou e a equipe do NAPNE. Nada do PEI aparece em páginas públicas, endereços ou avisos.</li>
+        <li><strong>Como protegemos:</strong> controle de acesso por perfil, arquivos em área privada do servidor com nome aleatório e registro de quem acessa cada PEI.</li>
+        <li><strong>Seus direitos:</strong> você pode pedir confirmação do tratamento, acesso, correção de dados e outras medidas previstas na LGPD, falando com o NAPNE.</li>
+      </ul>
+
+      <h3>Boas práticas para você</h3>
+      <div class="grade">
+        <div class="mini"><h4>Senha forte</h4><p>Use uma senha longa, que só você conheça, e não a reutilize em outros sites. Nunca a compartilhe.</p></div>
+        <div class="mini"><h4>Saia ao terminar</h4><p>Em computadores de uso comum, clique em <strong>Sair</strong>.</p></div>
+        <div class="mini"><h4>Cuidado com links</h4><p>O portal só leva você a páginas dele mesmo. Desconfie de mensagens que peçam sua senha do SUAP fora do site oficial do SUAP.</p></div>
+        <div class="mini"><h4>Nada de saúde nos textos</h4><p>Nunca escreva diagnóstico ou laudo em títulos, comentários ou campos de identificação.</p></div>
+      </div>
+    </section>
+
+    <!-- ===================== 8 ===================== -->
+    <section id="duvidas">
+      <h2>8. Dúvidas e problemas</h2>
+
+      <h3>Mensagens que você pode ver</h3>
+      <div class="tabela">
+        <table>
+          <thead><tr><th>Mensagem ou situação</th><th>Por que acontece</th><th>O que fazer</th></tr></thead>
+          <tbody>
+            <tr><td><strong>403 — acesso negado</strong></td><td>A tela é de outro perfil (por exemplo, um estudante abrindo uma tela de professor) ou você não tem permissão para aquele item.</td><td>Volte à página inicial. Se você acredita que deveria ter acesso, fale com o NAPNE.</td></tr>
+            <tr><td><strong>404 — página não encontrada</strong></td><td>O endereço está errado ou o conteúdo foi excluído.</td><td>Volte para <em>Notícias</em> e navegue pelo menu.</td></tr>
+            <tr><td><strong>500 — erro interno</strong></td><td>Falha no servidor.</td><td>Tente de novo em alguns minutos; se persistir, avise o NAPNE informando o que estava fazendo.</td></tr>
+            <tr><td><strong>“Cadastro NAPNE em análise”</strong></td><td>Seu pedido de acesso à equipe ainda não foi aprovado.</td><td>Aguarde ou avise alguém da equipe para aprovar em <em>Solicitações NAPNE</em>.</td></tr>
+            <tr><td><strong>“Muitas tentativas de login… Aguarde”</strong></td><td>Várias senhas erradas seguidas.</td><td>Espere o tempo informado e tente de novo, com calma e conferindo o usuário.</td></tr>
+            <tr><td><strong>“Faça login para comentar”</strong></td><td>Comentar exige estar logado.</td><td>Clique no botão e entre com o SUAP.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>Erros ao enviar o PEI</h3>
+      <div class="tabela">
+        <table>
+          <thead><tr><th>Mensagem</th><th>Solução</th></tr></thead>
+          <tbody>
+            <tr><td>“Formato não permitido. Envie um arquivo PDF (.pdf) ou Word (.docx).”</td><td>Salve o documento como PDF ou DOCX e envie de novo.</td></tr>
+            <tr><td>“O arquivo tem X MB, mas o limite é de 10 MB.”</td><td>Reduza o tamanho (comprimir imagens do documento, exportar o PDF em qualidade menor) e envie de novo.</td></tr>
+            <tr><td>“O conteúdo do arquivo não é um PDF/Word válido…”</td><td>O arquivo pode estar corrompido ou ter sido renomeado. Abra-o, use <em>Salvar como</em> no formato correto e tente novamente.</td></tr>
+            <tr><td>“O arquivo está vazio…”</td><td>Você selecionou um arquivo sem conteúdo. Escolha o arquivo correto.</td></tr>
+            <tr><td>“O título não deve conter o nome nem a matrícula do estudante…”</td><td>Troque o título por algo genérico, como <em>“PEI de Matemática - 7º ano”</em>.</td></tr>
+            <tr><td>Erro em matrícula ou período letivo</td><td>Matrícula: 14 números. Período: ano e semestre, como <code>2026.1</code>.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>Perguntas frequentes</h3>
+      <details><summary>Não vejo o menu “PEIs”. O que houve?</summary><div><p>Esse menu é exclusivo de <strong>professores</strong> (vínculo de servidor no SUAP). Estudantes e visitantes não o veem. Se você é professor e não aparece, saia e entre de novo com o SUAP, pois o perfil é atualizado a cada login.</p></div></details>
+      <details><summary>Posso entrar com e-mail e senha comuns?</summary><div><p>Estudantes e professores entram <strong>somente</strong> com o SUAP. O login com usuário e senha do portal existe apenas para a equipe do NAPNE.</p></div></details>
+      <details><summary>Esqueci a senha da conta do NAPNE.</summary><div><p>Procure quem administra o portal para redefinir a senha. Para estudantes e professores não há senha do portal: vale a do SUAP, que é recuperada no próprio SUAP.</p></div></details>
+      <details><summary>Enviei o PEI do estudante errado. E agora?</summary><div><p>Avise o NAPNE: a equipe pode corrigir os dados do estudante e, se necessário, excluir o PEI para você enviar de novo.</p></div></details>
+      <details><summary>Quem pode ler o meu feedback privado?</summary><div><p>Somente você e a equipe do NAPNE. Ele não aparece nas notícias nem para outros usuários.</p></div></details>
+      <details><summary>Meu comentário aparece com meu nome?</summary><div><p>Sim. Comentários nas notícias mostram o nome (ou nome de usuário) de quem escreveu. Para algo reservado, use o feedback privado.</p></div></details>
+      <details><summary>As notificações não aparecem sozinhas.</summary><div><p>Os avisos chegam em intervalos de alguns segundos enquanto o portal está aberto. Se nada aparecer, confira se você está logado e abra <strong>Notificações</strong> no menu; a lista mostra tudo o que foi recebido.</p></div></details>
+      <details><summary>O portal funciona no celular?</summary><div><p>Sim. O layout se adapta ao tamanho da tela e o menu fica recolhido no botão de três linhas.</p></div></details>
+      <details><summary>Como falo com o NAPNE se o problema for técnico?</summary><div><p>Envie um <a href="#feedback-privado">feedback privado</a> descrevendo o que aconteceu (tela, o que você clicou e a mensagem exibida). Se não conseguir entrar, procure a equipe do NAPNE no campus.</p></div></details>
+    </section>
+
+    <!-- ===================== 9 ===================== -->
+    <section id="glossario">
+      <h2>9. Glossário</h2>
+      <dl class="glos">
+        <dt>NAPNE</dt><dd>Núcleo de Atendimento às Pessoas com Necessidades Educacionais Específicas. Equipe do IFRN que apoia a inclusão de estudantes com necessidades específicas.</dd>
+        <dt>PEI</dt><dd>Plano Educacional Individualizado. Documento que organiza as adaptações e estratégias de ensino de um estudante.</dd>
+        <dt>SUAP</dt><dd>Sistema Unificado de Administração Pública, usado pelo IFRN. É por ele que estudantes e professores entram no portal.</dd>
+        <dt>IFRN</dt><dd>Instituto Federal de Educação, Ciência e Tecnologia do Rio Grande do Norte.</dd>
+        <dt>Parecer</dt><dd>Texto em que o NAPNE explica a decisão sobre um PEI e o que precisa ser corrigido.</dd>
+        <dt>Versão</dt><dd>Cada arquivo enviado para o mesmo PEI. A primeira é a versão 1; cada reenvio cria a seguinte.</dd>
+        <dt>Feedback público</dt><dd>Comentário em uma notícia, visível a quem abrir a notícia.</dd>
+        <dt>Feedback privado</dt><dd>Mensagem visível somente ao autor e à equipe do NAPNE.</dd>
+        <dt>Notificação</dt><dd>Aviso exibido dentro do portal, no sino do menu.</dd>
+        <dt>LGPD</dt><dd>Lei Geral de Proteção de Dados Pessoais (Lei nº 13.709/2018).</dd>
+        <dt>Painel</dt><dd>Área de gestão do portal, exclusiva da equipe do NAPNE.</dd>
+      </dl>
+    </section>
+
+    <!-- ===================== 10 ===================== -->
+    <section id="creditos">
+      <h2>10. Créditos</h2>
+      <p>O Portal NAPNE é um projeto do <strong>IFRN, Campus São Paulo do Potengi</strong>.</p>
+      <div class="grade">
+        <div class="mini"><h4>Discentes desenvolvedores</h4><p>Ibrahim Guilherme Moraes de Oliveira<br>Luanna Davi de Souza</p></div>
+        <div class="mini"><h4>Orientadora</h4><p>Prof.ª Fernanda Lígia Rodrigues Lopes</p></div>
+      </div>
+      <p>O código-fonte e a documentação técnica (diagramas e protótipos) ficam no repositório do projeto no GitHub.</p>
+    </section>
+
+  </main>
+</div>
+
+<footer class="rodape">
+  <div class="faixa" aria-hidden="true"></div>
+  <div class="in">
+    <strong>Manual do Usuário · Portal NAPNE</strong><br>
+    Núcleo de Atendimento às Pessoas com Necessidades Educacionais Específicas — IFRN, Campus São Paulo do Potengi.<br>
+    <a href="#inicio">Voltar ao topo</a>
+  </div>
+</footer>
+
+<button class="voltar" type="button" id="voltar" aria-label="Voltar ao topo">↑ Topo</button>
+
+<script>
+(function(){
+  /* tema claro/escuro (lembra a escolha; funciona mesmo sem localStorage) */
+  var raiz=document.documentElement, botao=document.getElementById('alternar-tema');
+  function guardado(){try{return localStorage.getItem('tema-manual')}catch(e){return null}}
+  function guardar(v){try{localStorage.setItem('tema-manual',v)}catch(e){}}
+  var t=guardado(); if(t){raiz.setAttribute('data-tema',t)}
+  function escuroAgora(){
+    var a=raiz.getAttribute('data-tema');
+    if(a) return a==='escuro';
+    return window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches;
+  }
+  function atualizar(){botao.setAttribute('aria-pressed',escuroAgora()?'true':'false')}
+  botao.addEventListener('click',function(){
+    var novo=escuroAgora()?'claro':'escuro';
+    raiz.setAttribute('data-tema',novo); guardar(novo); atualizar();
+  });
+  atualizar();
+
+  /* destaca no sumário a seção que está na tela */
+  var links=[].slice.call(document.querySelectorAll('.lateral a'));
+  var mapa={}; links.forEach(function(a){mapa[a.getAttribute('href').slice(1)]=a});
+  var alvos=Object.keys(mapa).map(function(id){return document.getElementById(id)}).filter(Boolean);
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){
+      es.forEach(function(e){
+        if(e.isIntersecting){
+          links.forEach(function(a){a.classList.remove('ativo');a.removeAttribute('aria-current')});
+          var a=mapa[e.target.id]; if(a){a.classList.add('ativo');a.setAttribute('aria-current','true')}
+        }
+      });
+    },{rootMargin:'-15% 0px -75% 0px'});
+    alvos.forEach(function(s){io.observe(s)});
+  }
+
+  /* fecha o sumário do celular ao escolher um item */
+  var mm=document.querySelector('.menu-mobile');
+  if(mm){mm.addEventListener('click',function(e){if(e.target.tagName==='A'){mm.removeAttribute('open')}})}
+
+  /* botão voltar ao topo */
+  var v=document.getElementById('voltar');
+  window.addEventListener('scroll',function(){v.classList.toggle('vis',window.scrollY>700)},{passive:true});
+  v.addEventListener('click',function(){window.scrollTo({top:0})});
+
+  /* abre o item de FAQ citado no endereço (#...) e imprime com tudo aberto */
+  window.addEventListener('beforeprint',function(){[].forEach.call(document.querySelectorAll('details'),function(d){d.setAttribute('open','')})});
+})();
+</script>
+</body>
+</html>
