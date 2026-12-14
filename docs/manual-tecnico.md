@@ -191,7 +191,7 @@ O repositório traz `requirements-prod.txt` (inclui `gunicorn` e `mysqlclient`).
    Com `DEBUG=False` o Django **não** serve esses arquivos. **Não** exponha `PEI_ARMAZENAMENTO_PRIVADO`.
 7. **HTTP x HTTPS:** hoje o servidor opera em HTTP (sem certificado), então mantenha `FORCAR_HTTPS=False`.
    Quando houver HTTPS: `FORCAR_HTTPS=True`, `CSRF_TRUSTED_ORIGINS=https://seu-dominio`, e `PROXY_HTTPS=True`
-   se houver proxy reverso. Em HTTP, senhas e sessões trafegam sem criptografia: restrinja o acesso à rede interna do campus sempre que possível.
+   se houver proxy reverso.
 8. **Limite de tentativas com vários processos:** o contador usa o cache local de cada processo. Com mais de um
    *worker* do gunicorn, configure um cache compartilhado (Redis/Memcached) em `CACHES` para o limite valer no conjunto.
 9. **Conferência final:** `python manage.py check --deploy` (com `FORCAR_HTTPS` ligado os avisos de HTTPS somem).
