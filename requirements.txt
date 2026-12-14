@@ -16,7 +16,7 @@ djc_core==1.4.0
 idna==3.20
 oauthlib==4.0.1
 pillow==13.0.0
-pycparser==3.0
+pycparser==3.12
 PyJWT==2.15.1
 python-decouple==3.8
 requests==2.34.2
